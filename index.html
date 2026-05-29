@@ -1,0 +1,146 @@
+<!-- The Ring — Générateur d'AFFICHE de recrutement "The Pro League" -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Ring · Poster Generator</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Michroma&family=Saira:ital,wght@0,300;0,600;1,300;1,600&family=Saira+Condensed:ital,wght@1,600;1,800&family=Saira+Semi+Condensed:wght@500;700&display=swap');
+:root{
+  --bg:#050507;--line:#1c1d27;--txt:#f4f5fb;--muted:#9092a4;
+  --cyan:#34b8ff;--blue:#2e54ff;--royal:#2f45e0;--violet:#7a33f0;--magenta:#e22ed0;--pink:#ff2ebe;
+  --brand:linear-gradient(105deg,#34b8ff 0%,#2e54ff 32%,#7a33f0 64%,#e22ed0 100%);
+  --font-tech:'Michroma','Saira Semi Condensed',sans-serif;
+  --font-disp:'Saira Condensed','Saira Semi Condensed','Arial Narrow',sans-serif;
+  --font-body:'Saira',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 600px at 85% -10%,rgba(122,51,240,.16),transparent 60%),radial-gradient(800px 600px at -10% 110%,rgba(46,84,255,.14),transparent 60%),var(--bg);color:var(--txt);font-family:var(--font-body);min-height:100vh;padding:28px 20px 60px}
+.app{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:360px 1fr;gap:36px;align-items:start}
+@media(max-width:900px){.app{grid-template-columns:1fr;gap:26px}}
+.controls{background:linear-gradient(180deg,#0e0f15,#090a0e);border:1px solid var(--line);border-radius:18px;padding:22px 20px;position:sticky;top:20px}
+@media(max-width:900px){.controls{position:static}}
+.brandhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.brandhead svg{width:46px}.brandhead h1{font-family:var(--font-tech);font-size:13px;letter-spacing:3px}
+.brandhead h1 small{display:block;color:var(--muted);font-size:9px;letter-spacing:4px;margin-top:3px}
+.tagline{color:var(--muted);font-size:12px;margin-bottom:20px;line-height:1.5}
+.field{margin-bottom:15px}
+.field label{display:block;font-family:var(--font-tech);font-size:9.5px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:7px}
+.field input[type=text]{width:100%;background:#070809;border:1px solid var(--line);color:var(--txt);border-radius:9px;padding:10px 12px;font-family:var(--font-body);font-size:14px;font-weight:600}
+.field input[type=text]:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(122,51,240,.18)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photobtn{display:block;text-align:center;background:#070809;border:1px dashed #2c2d3a;color:var(--muted);border-radius:9px;padding:11px;font-size:12px;cursor:pointer;font-family:var(--font-tech);letter-spacing:1px}
+.photobtn:hover{border-color:var(--violet);color:var(--txt)}
+.dlbtn{width:100%;margin-top:8px;background:var(--brand);border:none;color:#fff;font-family:var(--font-tech);letter-spacing:2px;font-size:12px;padding:14px;border-radius:11px;cursor:pointer;box-shadow:0 8px 24px rgba(122,51,240,.35)}
+.dlbtn:active{transform:translateY(1px)}
+.hint{color:#5b5d6e;font-size:10.5px;margin-top:12px;line-height:1.5;text-align:center}
+
+.stage{display:flex;justify-content:center}
+.posterWrap{width:820px;max-width:100%}
+.poster{width:820px;height:1025px;border-radius:20px;overflow:hidden;position:relative;background:#040406;transform-origin:top left;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+/* fond tracé */
+.poster .track{position:absolute;inset:0;opacity:.9}
+.poster .vign{position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 35%,transparent 40%,rgba(0,0,0,.55) 100%)}
+.poster>.lay{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;align-items:center;padding:54px 50px 44px}
+
+.pTop{width:100%;display:flex;justify-content:flex-end}
+.pTop svg{width:96px}
+.pTitle{font-family:var(--font-disp);font-style:italic;font-weight:800;font-size:74px;line-height:.92;color:#fff;text-transform:uppercase;text-align:center;margin:6px 0 30px;letter-spacing:-1px;text-shadow:0 6px 30px rgba(0,0,0,.6)}
+
+/* carte photo encadrée */
+.frame{width:430px;max-width:100%;border-radius:6px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+.frame .pic{position:relative;height:430px;background:var(--brand)}
+.frame .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.frame .pic .ph{position:absolute;inset:0;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;color:rgba(255,255,255,.85)}
+.frame .pic .ph svg{width:96px;opacity:.9}.frame .pic .ph span{font-family:var(--font-tech);font-size:11px;letter-spacing:3px}
+.frame .nameBar{background:var(--royal);padding:18px 22px 16px}
+.frame .firstname{font-family:var(--font-disp);font-style:italic;font-weight:600;font-size:24px;color:#fff;text-transform:uppercase;line-height:1}
+.frame .lastname{font-family:var(--font-disp);font-style:italic;font-weight:800;font-size:46px;color:#fff;text-transform:uppercase;line-height:.95}
+.frame .veh{background:#fff;color:#0a0a0d;font-family:var(--font-tech);font-size:13px;letter-spacing:2px;padding:11px 22px}
+
+.pBottom{margin-top:auto;text-align:center;padding-top:30px}
+.pBottom .join{font-family:var(--font-tech);font-size:22px;letter-spacing:5px;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.6)}
+.pBottom .url{font-family:var(--font-tech);font-size:13px;letter-spacing:3px;margin-top:14px;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent}
+</style>
+
+<div class="app">
+  <div class="controls">
+    <div class="brandhead">
+      <svg viewBox="0 0 120 70"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34b8ff"/><stop offset=".5" stop-color="#7a33f0"/><stop offset="1" stop-color="#e22ed0"/></linearGradient></defs>
+        <g fill="none" stroke="url(#g0)" stroke-width="6" stroke-linecap="round"><path d="M8 14 H46 M27 14 V58"/><path d="M40 14 H86 M63 14 V58"/><path d="M82 58 V14 H104 a14 14 0 0 1 0 28 H86 M96 42 L110 58"/></g></svg>
+      <h1>THE RING<small>POSTER&nbsp;GENERATOR</small></h1>
+    </div>
+    <p class="tagline">Affiche de recrutement <b style="color:#fff">The Pro League</b> — style « Join us in Marseille », tracé en fond.</p>
+    <div class="field"><label>Prénom</label><input id="i_first" type="text" value="Léa"></div>
+    <div class="field"><label>Nom</label><input id="i_last" type="text" value="Martin"></div>
+    <div class="field"><label>Véhicule</label><input id="i_veh" type="text" value="RC-GT01"></div>
+    <div class="field" style="margin-top:16px"><label>Photo du pilote</label>
+      <label class="photobtn" for="i_photo">⇪ IMPORTER UNE PHOTO</label>
+      <input id="i_photo" type="file" accept="image/*" style="display:none"></div>
+    <button class="dlbtn" id="dl">⬇ TÉLÉCHARGER L'AFFICHE (PNG)</button>
+    <p class="hint">Photo détourée (fond transparent) = meilleur rendu.<br>Export PNG haute résolution, prêt pour Insta/print.</p>
+  </div>
+
+  <div class="stage"><div class="posterWrap">
+    <div class="poster" id="poster">
+      <!-- fond tracé -->
+      <svg class="track" viewBox="0 0 820 1025" preserveAspectRatio="xMidYMid slice">
+        <g fill="none" stroke="#15161d" stroke-width="64" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-40 230 C 180 120, 360 360, 560 240 S 900 120, 980 300"/>
+          <path d="M-60 560 C 200 470, 300 720, 540 600 S 860 470, 980 640"/>
+          <path d="M-40 860 C 160 760, 420 980, 620 840 S 880 760, 980 900"/>
+        </g>
+        <g fill="none" stroke="#0c0d12" stroke-width="58" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M-40 230 C 180 120, 360 360, 560 240 S 900 120, 980 300"/>
+          <path d="M-60 560 C 200 470, 300 720, 540 600 S 860 470, 980 640"/>
+          <path d="M-40 860 C 160 760, 420 980, 620 840 S 880 760, 980 900"/>
+        </g>
+        <g fill="none" stroke="#23242e" stroke-width="2" stroke-dasharray="10 16">
+          <path d="M-40 230 C 180 120, 360 360, 560 240 S 900 120, 980 300"/>
+          <path d="M-60 560 C 200 470, 300 720, 540 600 S 860 470, 980 640"/>
+          <path d="M-40 860 C 160 760, 420 980, 620 840 S 880 760, 980 900"/>
+        </g>
+      </svg>
+      <div class="vign"></div>
+
+      <div class="lay">
+        <div class="pTop">
+          <svg viewBox="0 0 120 70"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34b8ff"/><stop offset=".5" stop-color="#7a33f0"/><stop offset="1" stop-color="#e22ed0"/></linearGradient></defs>
+            <g fill="none" stroke="url(#g1)" stroke-width="6" stroke-linecap="round"><path d="M8 14 H46 M27 14 V58"/><path d="M40 14 H86 M63 14 V58"/><path d="M82 58 V14 H104 a14 14 0 0 1 0 28 H86 M96 42 L110 58"/></g></svg>
+        </div>
+        <div class="pTitle">THE&nbsp;PRO<br>LEAGUE</div>
+
+        <div class="frame">
+          <div class="pic">
+            <img id="photoImg" alt="" style="display:none">
+            <div class="ph" id="ph"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-5 0-9 2.7-9 6v2h18v-2c0-3.3-4-6-9-6Z"/></svg><span>PHOTO&nbsp;PILOTE</span></div>
+          </div>
+          <div class="nameBar">
+            <div class="firstname" id="firstOut">LÉA</div>
+            <div class="lastname" id="lastOut">MARTIN</div>
+          </div>
+          <div class="veh" id="vehOut">RC-GT01</div>
+        </div>
+
+        <div class="pBottom">
+          <div class="join">JOIN&nbsp;US&nbsp;IN&nbsp;MARSEILLE</div>
+          <div class="url">thering-drive.com</div>
+        </div>
+      </div>
+    </div>
+  </div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function render(){
+  $('firstOut').textContent=($('i_first').value||'').toUpperCase();
+  $('lastOut').textContent=($('i_last').value||'').toUpperCase();
+  $('vehOut').textContent=$('i_veh').value||'';
+}
+['i_first','i_last','i_veh'].forEach(id=>$(id).addEventListener('input',render));
+$('i_photo').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{$('photoImg').src=ev.target.result;$('photoImg').style.display='block';$('ph').style.display='none';};r.readAsDataURL(f);});
+function fit(){const w=document.querySelector('.posterWrap'),p=$('poster');const s=Math.min(1,w.clientWidth/820);p.style.transform=`scale(${s})`;w.style.height=(1025*s)+'px';}
+window.addEventListener('resize',fit);
+$('dl').addEventListener('click',async()=>{const p=$('poster'),prev=p.style.transform;p.style.transform='scale(1)';await(document.fonts&&document.fonts.ready);const cv=await html2canvas(p,{scale:2,backgroundColor:null,useCORS:true});p.style.transform=prev;const a=document.createElement('a');a.download=`TTR_AFFICHE_${$('i_first').value}_${$('i_last').value}.png`.replace(/\s+/g,'_');a.href=cv.toDataURL('image/png');a.click();});
+render();window.addEventListener('load',fit);setTimeout(fit,300);
+</script>
